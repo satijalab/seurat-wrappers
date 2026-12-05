@@ -163,7 +163,7 @@ RunBanksy <- function(object, lambda, assay='RNA', slot='data', use_agf=FALSE,
                                     k_spatial = k_spatial, verbose = verbose)
         })
 
-        if (!lazy && nrow(data_own) * ncol(data_own) > 1e8) {
+        if (!lazy && as.double(nrow(data_own)) * ncol(data_own) > 1e8) {
             message('Note: dataset is large (', nrow(data_own), ' features x ',
                     ncol(data_own), ' cells). Consider using lazy=TRUE for ',
                     'memory-efficient PCA without materializing the full BANKSY matrix.')
